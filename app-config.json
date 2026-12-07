@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "appTitle": "AI Photo Prompts",
+  "appTitle": "AI Agents Hub",
   "logoUrl": "https://raw.githubusercontent.com/aiagentshub-pk/aiagentshub-pk/main/logo.png",
-  "announcement": "",
+  "announcement": "New update v2.2 is here! All website tools are now inside the app. Get the latest version from our website: aiagentshubpk.blogspot.com",
   "extraPrompts": [],
   "tools": [
     {"name": "Passport Photo Maker", "icon": "🛂", "desc": "Make passport-size photos and reduce image KB", "url": "https://aiagentshubpk.blogspot.com/p/passport-size-photo-maker-image-size.html"},
