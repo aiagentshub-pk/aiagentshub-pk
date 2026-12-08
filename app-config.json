@@ -2,7 +2,7 @@
   "version": 2,
   "appTitle": "AI Agents Hub",
   "logoUrl": "https://raw.githubusercontent.com/aiagentshub-pk/aiagentshub-pk/main/logo.png",
-    "announcement": "New in v2.7: AI Prompt Writer is here! Describe any idea and get a ready photo prompt. Tap to update.",
+    "announcement": "New in v2.8: Pick your AI brain in Prompt Writer (Ultra, Lightning or Gemma 4) and Photo to Prompt got a second AI engine. Tap to update.",
   "announcementUrl": "https://github.com/aiagentshub-pk/aiagentshub-pk/releases/latest/download/AI-Agents-Hub.apk",
   "extraPrompts": [],
   "tools": [
