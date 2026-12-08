@@ -1,23 +1,84 @@
 {
-        "version": 2,
-        "appTitle": "AI Agents Hub",
-        "logoUrl": "https://raw.githubusercontent.com/aiagentshub-pk/aiagentshub-pk/main/logo.png",
-          "announcement": "New in v3.5: Bolt is now ONLINE! Live weather for any city, plus live web search for news, prices and scores. Tap to update.",
-        "announcementUrl": "https://github.com/aiagentshub-pk/aiagentshub-pk/releases/latest/download/AI-Agents-Hub.apk",
-        "extraPrompts": [],
-        "tools": [
-          {"name": "Passport Photo Maker", "icon": "🛂", "desc": "Make passport-size photos and reduce image KB", "url": "https://aiagentshubpk.blogspot.com/p/passport-size-photo-maker-image-size.html"},
-          {"name": "CV Maker", "icon": "📄", "desc": "Create a professional CV in minutes", "url": "https://aiagentshubpk.blogspot.com/p/free-cv-maker-create-professional.html"},
-          {"name": "Age Calculator", "icon": "🎂", "desc": "Calculate your exact age in years, months and days", "url": "https://aiagentshubpk.blogspot.com/p/age-calculator-calculate-your-exact-age.html"},
-          {"name": "Stylish Text Generator", "icon": "✨", "desc": "Fancy fonts and stylish text for social media", "url": "https://aiagentshubpk.blogspot.com/p/stylish-text-generator-fancy-fonts-for.html"},
-          {"name": "PDF Merge", "icon": "📑", "desc": "Combine multiple PDF files into one", "url": "https://aiagentshubpk.blogspot.com/p/merge-pdf-online-free-combine-pdf-files.html"},
-          {"name": "Solar Load Calculator", "icon": "☀️", "desc": "Inverter, panels and batteries for your load", "url": "https://aiagentshubpk.blogspot.com/p/solar-load-calculator-pakistan-inverter.html"},
-          {"name": "Invoice Maker", "icon": "🧾", "desc": "Create and save invoices with your shop account", "url": "https://aiagentshubpk.blogspot.com/p/invoice-maker-create-free-invoices.html"},
-          {"name": "QR Code Generator", "icon": "🔳", "desc": "QR codes for links, WhatsApp, Wi-Fi and more", "url": "https://aiagentshubpk.blogspot.com/p/qr-code-generator-free-qr-for-whatsapp.html"},
-          {"name": "Solar Quotation Maker", "icon": "📋", "desc": "Make solar quotations for customers", "url": "https://aiagentshubpk.blogspot.com/p/solar-quotation-maker-free-solar.html"},
-          {"name": "Udhaar Khata", "icon": "📒", "desc": "Digital credit ledger for your shop", "url": "https://aiagentshubpk.blogspot.com/p/digital-udhaar-khata-free-online-udhaar.html"},
-          {"name": "Freelancer Income Calculator", "icon": "💰", "desc": "Hourly rate and gig prices for your income target", "url": "https://aiagentshubpk.blogspot.com/p/freelancer-income-calculator-hourly.html"},
-          {"name": "AI Prompt Dictionary", "icon": "🎨", "desc": "24 trending AI photo prompts — also inside this app", "url": "https://aiagentshubpk.blogspot.com/p/ai-photo-prompt-dictionary-24-trending.html"},
-          {"name": "Image to PDF Converter", "icon": "🖼️", "desc": "Turn images into a single PDF", "url": "https://aiagentshubpk.blogspot.com/p/image-to-pdf-converter-free-jpg-png-to.html"}
-        ]
+  "version": 2,
+  "appTitle": "AI Agents Hub",
+  "logoUrl": "https://raw.githubusercontent.com/aiagentshub-pk/aiagentshub-pk/main/logo.png",
+  "announcement": "New in v3.5: Bolt is now ONLINE! Live weather for any city, plus live web search for news, prices and scores. Tap to update.",
+  "announcementUrl": "https://github.com/aiagentshub-pk/aiagentshub-pk/releases/latest/download/AI-Agents-Hub.apk",
+  "extraPrompts": [
+    {
+      "title": "Eid Mubarak Portrait",
+      "cat": "festival",
+      "text": "Transform this photo into an elegant Eid Mubarak portrait. Dress me in a luxurious, traditional embroidered shalwar kameez in rich emerald green with subtle gold zari work. Keep my face, hairstyle, and features exactly the same. Place me against a serene twilight background featuring a glowing crescent moon, distant mosque silhouettes, and twinkling fairy lights. Soft, warm festive lighting illuminates my face with a gentle golden hour glow. Captured with a professional portrait lens, creating a shallow depth of field.",
+      "tip": "🌙 Use a clear, front-facing portrait with good natural lighting for the best facial alignment."
+    },
+    {
+      "title": "Eid Family Celebration",
+      "cat": "festival",
+      "text": "Transform this photo into a warm Eid family celebration scene. Put me in a pastel-hued festive kurta with delicate thread embroidery. Keep my face, hairstyle, and features exactly the same. The background is a beautifully decorated traditional living room filled with fresh flowers, ornate cushions, and a table laden with silver trays of sheer khurma and sweets. The lighting is bright and cheerful, mimicking indoor celebratory lighting. Photographed in sharp focus with vibrant South Asian color grading.",
+      "tip": "👨‍👩‍👧‍👦 Ensure your shoulders and upper chest are visible in the original photo for proper outfit blending."
+    },
+    {
+      "title": "Chand Raat Look",
+      "cat": "festival",
+      "text": "Transform this photo into a vibrant Chand Raat celebration look. Dress me in a colorful, vibrant ethnic outfit adorned with mirror work. Keep my face, hairstyle, and features exactly the same. Add intricate, detailed henna patterns on my hands visible in the frame. The background is a bustling, illuminated night-time bazaar filled with colorful bangles, hanging lanterns, and a lively festive crowd glowing under warm string lights. Shot with a cinematic night portrait aesthetic.",
+      "tip": "✨ Upload a photo showing your hands if you want the generated henna patterns to look naturally placed."
+    },
+    {
+      "title": "Royal Baraat Look",
+      "cat": "wedding",
+      "text": "Transform this photo into a grand royal wedding baraat look. Dress me in a majestic, deep maroon velvet sherwani with intricate gold zardozi embroidery and a silk safa turban. Keep my face, hairstyle, and features exactly the same. Set the scene against a luxurious wedding stage adorned with cascading red roses, white tuberoses, and warm ambient uplighting. Shot with a high-end DSLR camera, capturing rich textures and a regal, majestic atmosphere.",
+      "tip": "👑 A formal, straight posture in your base photo yields the most regal-looking wedding results."
+    },
+    {
+      "title": "Mehndi Ceremony Style",
+      "cat": "wedding",
+      "text": "Transform this photo into a lively Mehndi ceremony style. Dress me in a vibrant mustard yellow and lime green traditional outfit with floral motifs. Keep my face, hairstyle, and features exactly the same. The background is an outdoor daytime dholki setting draped in bright orange and yellow marigold flower strings, with traditional cushions on a charpai. Bright, sunny daylight creates cheerful shadows and highlights. Captured with vivid color saturation and a festive vibe.",
+      "tip": "🌼 Outdoor or bright daylight photos work best to match the sunny yellow aesthetic of this prompt."
+    },
+    {
+      "title": "Walima Reception Look",
+      "cat": "wedding",
+      "text": "Transform this photo into a classy Walima reception look. Dress me in a sleek, tailored navy blue three-piece suit with a crisp white shirt and silk tie. Keep my face, hairstyle, and features exactly the same. The background is a luxury banquet hall featuring crystal chandeliers, soft fairy light curtains, and elegant table setups. Professional studio softbox lighting highlights my features cleanly. Shot with a premium commercial camera lens for a sophisticated finish.",
+      "tip": "👔 Choose a base photo with a neat hairstyle to perfectly complement the formal suit and luxury setting."
+    },
+    {
+      "title": "Cricket Stadium Hero",
+      "cat": "fun",
+      "text": "Transform this photo into a heroic cricket stadium hero shot. Dress me in an official-style green and star-patterned cricket jersey. Keep my face, hairstyle, and features exactly the same. Place me standing proudly in the middle of a packed, roaring cricket stadium during a night match. Towering floodlights cast dramatic shadows and brilliant highlights across the scene. Shot from a low, heroic camera angle with motion-blurred stadium crowds in the background.",
+      "tip": "🏏 A confident expression or slight smile in your source photo matches the heroic sports vibe."
+    },
+    {
+      "title": "Cricket Victory Celebration",
+      "cat": "fun",
+      "text": "Transform this photo into an epic cricket victory celebration. Put me in a national cricket team jersey holding a gleaming golden trophy high in the air. Keep my face, hairstyle, and features exactly the same. The background bursts with celebratory confetti, fluttering green flags, and cheering stadium crowds under bright stadium lights. Captured mid-action with dynamic lighting, vibrant colors, and an electric atmosphere of pure triumph and excitement.",
+      "tip": "🏆 Raise your arm slightly in your source photo to help the AI position the trophy naturally."
+    },
+    {
+      "title": "Attitude DP for Boys",
+      "cat": "portrait",
+      "text": "Transform this photo into a stylish attitude DP for boys. Dress me in a modern black leather jacket over a dark t-shirt. Keep my face, hairstyle, and features exactly the same. Add stylish dark sunglasses. The background is a moody, blurred urban city street at night with neon signs reflecting in the damp pavement. Cinematic street lighting casts dramatic highlights on one side of my face. Shot with a high-contrast, moody aesthetic.",
+      "tip": "🕶️ Make sure your face isn't tilted too far sideways so the AI can integrate the sunglasses seamlessly."
+    },
+    {
+      "title": "Elegant DP for Girls",
+      "cat": "portrait",
+      "text": "Transform this photo into a graceful and elegant profile picture. Dress me in a chic pastel organza top with delicate floral embroidery. Keep my face, hairstyle, and features exactly the same. The background is a dreamy, sunlit aesthetic cafe filled with lush green indoor plants and soft white sheer curtains. Soft, diffused natural window light illuminates my face flawlessly. Shot with a high-end portrait camera, creating a dreamy, blurred bokeh background.",
+      "tip": "🌸 Soft, natural makeup and a gentle expression in your source photo enhance the graceful aesthetic."
+    }
+  ],
+  "tools": [
+    { "name": "Passport Photo Maker", "icon": "🛂", "desc": "Make passport-size photos and reduce image KB", "url": "https://aiagentshubpk.blogspot.com/p/passport-size-photo-maker-image-size.html" },
+    { "name": "CV Maker", "icon": "📄", "desc": "Create a professional CV in minutes", "url": "https://aiagentshubpk.blogspot.com/p/free-cv-maker-create-professional.html" },
+    { "name": "Age Calculator", "icon": "🎂", "desc": "Calculate your exact age in years, months and days", "url": "https://aiagentshubpk.blogspot.com/p/age-calculator-calculate-your-exact-age.html" },
+    { "name": "Stylish Text Generator", "icon": "✨", "desc": "Fancy fonts and stylish text for social media", "url": "https://aiagentshubpk.blogspot.com/p/stylish-text-generator-fancy-fonts-for.html" },
+    { "name": "PDF Merge", "icon": "📑", "desc": "Combine multiple PDF files into one", "url": "https://aiagentshubpk.blogspot.com/p/merge-pdf-online-free-combine-pdf-files.html" },
+    { "name": "Solar Load Calculator", "icon": "☀️", "desc": "Inverter, panels and batteries for your load", "url": "https://aiagentshubpk.blogspot.com/p/solar-load-calculator-pakistan-inverter.html" },
+    { "name": "Invoice Maker", "icon": "🧾", "desc": "Create and save invoices with your shop account", "url": "https://aiagentshubpk.blogspot.com/p/invoice-maker-create-free-invoices.html" },
+    { "name": "QR Code Generator", "icon": "🔳", "desc": "QR codes for links, WhatsApp, Wi-Fi and more", "url": "https://aiagentshubpk.blogspot.com/p/qr-code-generator-free-qr-for-whatsapp.html" },
+    { "name": "Solar Quotation Maker", "icon": "📋", "desc": "Make solar quotations for customers", "url": "https://aiagentshubpk.blogspot.com/p/solar-quotation-maker-free-solar.html" },
+    { "name": "Udhaar Khata", "icon": "📒", "desc": "Digital credit ledger for your shop", "url": "https://aiagentshubpk.blogspot.com/p/digital-udhaar-khata-free-online-udhaar.html" },
+    { "name": "Freelancer Income Calculator", "icon": "💰", "desc": "Hourly rate and gig prices for your income target", "url": "https://aiagentshubpk.blogspot.com/p/freelancer-income-calculator-hourly.html" },
+    { "name": "AI Prompt Dictionary", "icon": "🎨", "desc": "34 trending AI photo prompts — also inside this app", "url": "https://aiagentshubpk.blogspot.com/p/ai-photo-prompt-dictionary-24-trending.html" },
+    { "name": "Image to PDF Converter", "icon": "🖼️", "desc": "Turn images into a single PDF", "url": "https://aiagentshubpk.blogspot.com/p/image-to-pdf-converter-free-jpg-png-to.html" }
+  ]
 }
