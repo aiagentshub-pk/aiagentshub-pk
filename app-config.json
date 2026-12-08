@@ -1,23 +1,23 @@
 {
-  "version": 2,
-  "appTitle": "AI Agents Hub",
-  "logoUrl": "https://raw.githubusercontent.com/aiagentshub-pk/aiagentshub-pk/main/logo.png",
-    "announcement": "New in v2.8: Pick your AI brain in Prompt Writer (Ultra, Lightning or Gemma 4) and Photo to Prompt got a second AI engine. Tap to update.",
-  "announcementUrl": "https://github.com/aiagentshub-pk/aiagentshub-pk/releases/latest/download/AI-Agents-Hub.apk",
-  "extraPrompts": [],
-  "tools": [
-    {"name": "Passport Photo Maker", "icon": "🛂", "desc": "Make passport-size photos and reduce image KB", "url": "https://aiagentshubpk.blogspot.com/p/passport-size-photo-maker-image-size.html"},
-    {"name": "CV Maker", "icon": "📄", "desc": "Create a professional CV in minutes", "url": "https://aiagentshubpk.blogspot.com/p/free-cv-maker-create-professional.html"},
-    {"name": "Age Calculator", "icon": "🎂", "desc": "Calculate your exact age in years, months and days", "url": "https://aiagentshubpk.blogspot.com/p/age-calculator-calculate-your-exact-age.html"},
-    {"name": "Stylish Text Generator", "icon": "✨", "desc": "Fancy fonts and stylish text for social media", "url": "https://aiagentshubpk.blogspot.com/p/stylish-text-generator-fancy-fonts-for.html"},
-    {"name": "PDF Merge", "icon": "📑", "desc": "Combine multiple PDF files into one", "url": "https://aiagentshubpk.blogspot.com/p/merge-pdf-online-free-combine-pdf-files.html"},
-    {"name": "Solar Load Calculator", "icon": "☀️", "desc": "Inverter, panels and batteries for your load", "url": "https://aiagentshubpk.blogspot.com/p/solar-load-calculator-pakistan-inverter.html"},
-    {"name": "Invoice Maker", "icon": "🧾", "desc": "Create and save invoices with your shop account", "url": "https://aiagentshubpk.blogspot.com/p/invoice-maker-create-free-invoices.html"},
-    {"name": "QR Code Generator", "icon": "🔳", "desc": "QR codes for links, WhatsApp, Wi-Fi and more", "url": "https://aiagentshubpk.blogspot.com/p/qr-code-generator-free-qr-for-whatsapp.html"},
-    {"name": "Solar Quotation Maker", "icon": "📋", "desc": "Make solar quotations for customers", "url": "https://aiagentshubpk.blogspot.com/p/solar-quotation-maker-free-solar.html"},
-    {"name": "Udhaar Khata", "icon": "📒", "desc": "Digital credit ledger for your shop", "url": "https://aiagentshubpk.blogspot.com/p/digital-udhaar-khata-free-online-udhaar.html"},
-    {"name": "Freelancer Income Calculator", "icon": "💰", "desc": "Hourly rate and gig prices for your income target", "url": "https://aiagentshubpk.blogspot.com/p/freelancer-income-calculator-hourly.html"},
-    {"name": "AI Prompt Dictionary", "icon": "🎨", "desc": "24 trending AI photo prompts — also inside this app", "url": "https://aiagentshubpk.blogspot.com/p/ai-photo-prompt-dictionary-24-trending.html"},
-    {"name": "Image to PDF Converter", "icon": "🖼️", "desc": "Turn images into a single PDF", "url": "https://aiagentshubpk.blogspot.com/p/image-to-pdf-converter-free-jpg-png-to.html"}
-  ]
+    "version": 2,
+    "appTitle": "AI Agents Hub",
+    "logoUrl": "https://raw.githubusercontent.com/aiagentshub-pk/aiagentshub-pk/main/logo.png",
+      "announcement": "New in v3.0: Meet Hubby, your AI agent! Chat, make photos, write prompts and code — right inside the app. Tap to update.",
+    "announcementUrl": "https://github.com/aiagentshub-pk/aiagentshub-pk/releases/latest/download/AI-Agents-Hub.apk",
+    "extraPrompts": [],
+    "tools": [
+      {"name": "Passport Photo Maker", "icon": "🛂", "desc": "Make passport-size photos and reduce image KB", "url": "https://aiagentshubpk.blogspot.com/p/passport-size-photo-maker-image-size.html"},
+      {"name": "CV Maker", "icon": "📄", "desc": "Create a professional CV in minutes", "url": "https://aiagentshubpk.blogspot.com/p/free-cv-maker-create-professional.html"},
+      {"name": "Age Calculator", "icon": "🎂", "desc": "Calculate your exact age in years, months and days", "url": "https://aiagentshubpk.blogspot.com/p/age-calculator-calculate-your-exact-age.html"},
+      {"name": "Stylish Text Generator", "icon": "✨", "desc": "Fancy fonts and stylish text for social media", "url": "https://aiagentshubpk.blogspot.com/p/stylish-text-generator-fancy-fonts-for.html"},
+      {"name": "PDF Merge", "icon": "📑", "desc": "Combine multiple PDF files into one", "url": "https://aiagentshubpk.blogspot.com/p/merge-pdf-online-free-combine-pdf-files.html"},
+      {"name": "Solar Load Calculator", "icon": "☀️", "desc": "Inverter, panels and batteries for your load", "url": "https://aiagentshubpk.blogspot.com/p/solar-load-calculator-pakistan-inverter.html"},
+      {"name": "Invoice Maker", "icon": "🧾", "desc": "Create and save invoices with your shop account", "url": "https://aiagentshubpk.blogspot.com/p/invoice-maker-create-free-invoices.html"},
+      {"name": "QR Code Generator", "icon": "🔳", "desc": "QR codes for links, WhatsApp, Wi-Fi and more", "url": "https://aiagentshubpk.blogspot.com/p/qr-code-generator-free-qr-for-whatsapp.html"},
+      {"name": "Solar Quotation Maker", "icon": "📋", "desc": "Make solar quotations for customers", "url": "https://aiagentshubpk.blogspot.com/p/solar-quotation-maker-free-solar.html"},
+      {"name": "Udhaar Khata", "icon": "📒", "desc": "Digital credit ledger for your shop", "url": "https://aiagentshubpk.blogspot.com/p/digital-udhaar-khata-free-online-udhaar.html"},
+      {"name": "Freelancer Income Calculator", "icon": "💰", "desc": "Hourly rate and gig prices for your income target", "url": "https://aiagentshubpk.blogspot.com/p/freelancer-income-calculator-hourly.html"},
+      {"name": "AI Prompt Dictionary", "icon": "🎨", "desc": "24 trending AI photo prompts — also inside this app", "url": "https://aiagentshubpk.blogspot.com/p/ai-photo-prompt-dictionary-24-trending.html"},
+      {"name": "Image to PDF Converter", "icon": "🖼️", "desc": "Turn images into a single PDF", "url": "https://aiagentshubpk.blogspot.com/p/image-to-pdf-converter-free-jpg-png-to.html"}
+    ]
 }
