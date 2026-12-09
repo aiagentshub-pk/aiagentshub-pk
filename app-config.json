@@ -2,7 +2,7 @@
   "version": 2,
   "appTitle": "AI Agents Hub",
   "logoUrl": "https://raw.githubusercontent.com/aiagentshub-pk/aiagentshub-pk/main/logo.png",
-"announcement": "New in v3.8: A roomier chat with a big typing bar, 2 more tools (WhatsApp Messages + Barcode), and our new address www.aiagentshub.site. Tap to update.",
+"announcement": "New in v3.9: a small maintenance update — everything works exactly as in v3.8. Tap to update.",
   "announcementUrl": "https://github.com/aiagentshub-pk/aiagentshub-pk/releases/latest/download/AI-Agents-Hub.apk",
   "extraPrompts": [
     {
