@@ -2,7 +2,7 @@
   "version": 2,
   "appTitle": "AI Agents Hub",
   "logoUrl": "https://raw.githubusercontent.com/aiagentshub-pk/aiagentshub-pk/main/logo.png",
-"announcement": "New in v3.9: a small maintenance update — everything works exactly as in v3.8. Tap to update.",
+"announcement": "New in v3.10: Photo to Text, a Poster Maker, an extra AI brain for chat, and Forgot Password on the login screen. Tap to update.",
   "announcementUrl": "https://github.com/aiagentshub-pk/aiagentshub-pk/releases/latest/download/AI-Agents-Hub.apk",
   "extraPrompts": [
     {
