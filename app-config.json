@@ -2,7 +2,7 @@
   "version": 2,
   "appTitle": "AI Agents Hub",
   "logoUrl": "https://raw.githubusercontent.com/aiagentshub-pk/aiagentshub-pk/main/logo.png",
-"announcement": "New in v3.6: Bolt now REMEMBERS you! Sign in and Bolt learns your name, city and preferences. Photos also got smarter on busy days. Tap to update.",
+  "announcement": "New in v3.7: Bolt's AI backup engines are reconnected — Nemotron & Gemma steps work again. Tap to update.",
   "announcementUrl": "https://github.com/aiagentshub-pk/aiagentshub-pk/releases/latest/download/AI-Agents-Hub.apk",
   "extraPrompts": [
     {
