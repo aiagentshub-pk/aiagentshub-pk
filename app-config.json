@@ -2,7 +2,7 @@
   "version": 2,
   "appTitle": "AI Agents Hub",
   "logoUrl": "https://raw.githubusercontent.com/aiagentshub-pk/aiagentshub-pk/main/logo.png",
-"announcement": "New in v3.11: answers now type out word by word like ChatGPT, and Bolt can learn facts you teach it. Tap to update.",
+"announcement": "New in v3.12: Video Maker + Background Remover are here! Tap to update.",
   "announcementUrl": "https://github.com/aiagentshub-pk/aiagentshub-pk/releases/latest/download/AI-Agents-Hub.apk",
   "extraPrompts": [
     {
@@ -84,6 +84,6 @@
     {
       "name": "Image Compressor",
       "desc": "Compress JPG, PNG and WebP images free",
-      "url": "https://www.aiagentshub.site/p/image-compressor-free-online-image.html"
+      "url": "https://www.aiagentshub.site/p/image-compressor-free-online-image.html"}, {"name": "Background Remover", "icon": "✂️", "desc": "Remove image backgrounds free", "url": "https://www.aiagentshub.site/p/background-remover-free-ai-photo.html"
     } ]
 }
