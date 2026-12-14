@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warehouse ERP — AI Agents Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0a0e17;color:#eef2ff}
+a{color:#22d3ee}button{cursor:pointer}
+.top{background:linear-gradient(90deg,#1e1b4b,#0e7490);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top h1{margin:0;font-size:22px}.sub{font-size:12px;opacity:.85}
+.wrap{display:flex;min-height:calc(100vh - 64px)}
+.side{width:210px;background:#111827;padding:14px;flex-shrink:0}
+.side button{display:block;width:100%;text-align:left;background:transparent;color:#e5e7eb;border:0;padding:11px;border-radius:9px;margin:3px 0;font-size:15px}
+.side button.on,.side button:hover{background:#312e81}
+.main{flex:1;padding:18px;max-width:1250px;margin:auto;width:100%}
+.card{background:#151d2e;border:1px solid #26324d;border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{font-size:28px;font-weight:800;color:#22d3ee}.lbl{font-size:13px;color:#a5b4fc}
+input,select,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid #334155;background:#0f172a;color:#fff;margin:4px 0 10px}
+label{font-size:13px;color:#cbd5e1}
+.btn{background:linear-gradient(90deg,#7c3aed,#0891b2);color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:700;margin:4px 4px 4px 0}
+.btn2{background:#1f2937;color:#fff;border:1px solid #475569;padding:10px 14px;border-radius:10px;margin:4px}
+.danger{background:#991b1b;color:#fff;border:0;padding:8px 11px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #26324d;padding:8px;text-align:left;vertical-align:top}th{color:#a5b4fc}
+.hide{display:none}.msg{padding:10px;border-radius:9px;margin:10px 0;background:#164e63}.err{background:#7f1d1d}.ok{background:#14532d}
+.low{color:#fca5a5;font-weight:700}.bar{height:18px;background:#1e293b;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#7c3aed,#22d3ee)}
+@media(max-width:760px){.wrap{display:block}.side{width:100%;display:flex;overflow:auto}.side button{white-space:nowrap;width:auto}.main{padding:10px}table{font-size:12px}}
+@media print{body{background:#fff;color:#000}.side,.top,.noprint{display:none}.card{box-shadow:none;border:0;background:#fff;color:#000}th,td{border-color:#999;color:#000}}
+</style></head><body>
+<div class="top"><div><h1>Warehouse ERP</h1><div class="sub">GRN • Issuance • Stock Ledger • Reports — by AI Agents Hub</div></div>
+<div id="userBox"><button class="btn" onclick="googleLogin()">Login with Google</button><button class="btn2" onclick="demoLogin()">Try Demo</button></div></div>
+
+<div id="authCard" class="main"><div class="card"><h2>Login / Sign Up</h2>
+<p>Each company gets its own separate account and private data. Login with Google, or use email and password. You can also try the demo first — demo data stays only in this browser.</p>
+<label>Email</label><input id="email" type="email" placeholder="you@company.com">
+<label>Password</label><input id="pass" type="password">
+<button class="btn" onclick="emailLogin(false)">Login</button>
+<button class="btn2" onclick="emailLogin(true)">Create Account</button>
+<button class="btn2" onclick="forgot()">Forgot Password</button>
+<div id="authMsg"></div></div></div>
+
+<div id="app" class="wrap hide">
+<nav class="side" id="nav"></nav>
+<main class="main"><div id="msg"></div><div id="view"></div></main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyBPbNQUk9wcELzYmbYa1qRgJ-zRC2rc3zg",authDomain:"ai-agents-hub-dfbe4.firebaseapp.com",projectId:"ai-agents-hub-dfbe4",storageBucket:"ai-agents-hub-dfbe4.firebasestorage.app",messagingSenderId:"799587422587",appId:"1:799587422587:web:185016a9d0346c36d9adde"};
+let auth=null,db=null,user=null,demo=false,page='dashboard';
+let S=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const num=n=>Math.round((parseFloat(n)||0)*100)/100;
+const fmt=n=>num(n).toLocaleString('en-US');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function blank(){return{company:{name:'My Company',phone:'',address:'',city:'Karachi'},role:'Admin',members:[],items:[],parties:[],departments:[],grns:[],issues:[],ledger:[],audit:[],seq:{item:1,party:1,dept:1,grn:1,issue:1}};}
+function seed(){let s=blank();s.company.name='Demo Warehouse';
+s.items=[{id:'i1',code:'ITM-0001',name:'Solar Panel 585W',category:'Solar',unit:'Pcs',barcode:'8901001',reorder:10,location:'Rack A1',rate:32000,opening:20},{id:'i2',code:'ITM-0002',name:'Inverter 6KW',category:'Solar',unit:'Pcs',barcode:'8901002',reorder:3,location:'Rack A2',rate:185000,opening:5},{id:'i3',code:'ITM-0003',name:'DC Cable 6mm',category:'Cable',unit:'Meter',barcode:'8901003',reorder:100,location:'Rack B1',rate:450,opening:500}];
+s.parties=[{id:'p1',code:'PTY-0001',name:'ABC Supplier',type:'Supplier',phone:'0300-0000000',city:'Karachi'}];
+s.departments=[{id:'d1',code:'DEP-0001',name:'Production',head:'Store Incharge'}];
+s.seq={item:4,party:2,dept:2,grn:1,issue:1};
+s.items.forEach(i=>{if(i.opening)s.ledger.push({id:uid(),date:today(),itemId:i.id,type:'Opening',doc:'OPENING',inQty:i.opening,outQty:0,rate:i.rate,party:'',dept:'',by:'Demo'});});
+return s;}
+function stock(itemId){return num(S.ledger.filter(l=>l.itemId===itemId).reduce((a,l)=>a+(l.inQty||0)-(l.outQty||0),0));}
+function itemName(id){let i=S.items.find(x=>x.id===id);return i?i.code+' — '+i.name:'(deleted item)';}
+function audit(action,doc){S.audit.unshift({id:uid(),at:new Date().toISOString(),by:user?(user.email||user.displayName||'User'):'Demo',role:S.role,action:action,doc:doc||''});}
+function canWrite(){return S.role!=='Viewer';}
+function canDelete(){return S.role==='Admin';}
+function guard(write){if(write&&!canWrite()){showMsg('Viewer role is read-only. Ask your Admin for access.',1);return false;}return true;}
+function showMsg(t,err){$('msg').innerHTML=t?'<div class="msg '+(err?'err':'ok')+'">'+esc(t)+'</div>':'';window.scrollTo(0,0);}
+async function save(){if(demo){localStorage.setItem('aah-erp-demo',JSON.stringify(S));return;}
+if(!user||!db)return;await db.collection('users').doc(user.uid).collection('erp').doc('state').set({companyId:user.uid,state:S,updatedAt:new Date().toISOString()});}
+async function loadState(){if(demo){let d=localStorage.getItem('aah-erp-demo');S=d?JSON.parse(d):seed();return;}
+let doc=await db.collection('users').doc(user.uid).collection('erp').doc('state').get();
+S=doc.exists&&doc.data().state?doc.data().state:blank();
+if(!doc.exists){audit('Company created',S.company.name);await save();}}
+function enter(){ $('authCard').classList.add('hide');$('app').classList.remove('hide');
+$('userBox').innerHTML='<b>'+esc(S.company.name)+'</b> <span class="sub">'+esc(demo?'Demo mode':(user.email||''))+' • '+esc(S.role)+'</span> <button class="btn2" onclick="logout()">Logout</button>';
+renderNav();show('dashboard');}
+function renderNav(){let pages=[['dashboard','Dashboard'],['items','Item Master'],['parties','Parties'],['departments','Departments'],['grn','GRN'],['issue','Issuance'],['stock','Current Stock'],['ledger','Stock Ledger'],['reports','Reports'],['team','Team & Roles'],['audit','Activity Log'],['settings','Settings']];
+$('nav').innerHTML=pages.map(p=>'<button class="'+(page===p[0]?'on':'')+'" onclick="show(\''+p[0]+'\')">'+p[1]+'</button>').join('');}
+function show(p){page=p;renderNav();({dashboard:vDash,items:vItems,parties:vParties,departments:vDepts,grn:vGrn,issue:vIssue,stock:vStock,ledger:vLedger,reports:vReports,team:vTeam,audit:vAudit,settings:vSettings}[p]||vDash)();}
+function table(head,rows){return '<div style="overflow:auto"><table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+(rows.length?rows.join(''):'<tr><td colspan="'+head.length+'">No records yet.</td></tr>')+'</table></div>';}
+function opts(list,val,label){return list.map(x=>'<option value="'+x.id+'"'+(x.id===val?' selected':'')+'>'+esc(label(x))+'</option>').join('');}
+
+function vDash(){let t=today(),g=S.grns.filter(x=>x.date===t),is=S.issues.filter(x=>x.date===t);
+let low=S.items.filter(i=>stock(i.id)<=(i.reorder||0));
+let value=S.items.reduce((a,i)=>a+stock(i.id)*(i.rate||0),0);
+let days=[...Array(7)].map((_,k)=>{let d=new Date();d.setDate(d.getDate()-6+k);return d.toISOString().slice(0,10);});
+let max=Math.max(1,...days.map(d=>S.ledger.filter(l=>l.date===d).reduce((a,l)=>a+(l.inQty||0)+(l.outQty||0),0)));
+$('view').innerHTML='<h2>Dashboard</h2><div class="grid">'
++[['Today GRN',g.length],['Today Issuance',is.length],['Total Items',S.items.length],['Total Parties',S.parties.length],['Low Stock Items',low.length],['Stock Value (Rs)',fmt(value)]]
+.map(x=>'<div class="card"><div class="stat">'+x[1]+'</div><div class="lbl">'+x[0]+'</div></div>').join('')+'</div>'
++'<div class="card"><h3>Quick Actions</h3><button class="btn" onclick="show(\'grn\')">New GRN</button><button class="btn" onclick="show(\'issue\')">New Issuance</button><button class="btn2" onclick="show(\'stock\')">Stock Check</button><button class="btn2" onclick="show(\'reports\')">Reports</button></div>'
++'<div class="card"><h3>Last 7 Days Movement</h3>'+days.map(d=>{let v=S.ledger.filter(l=>l.date===d).reduce((a,l)=>a+(l.inQty||0)+(l.outQty||0),0);return '<div>'+d+' — '+fmt(v)+'<div class="bar"><i style="width:'+Math.round(v/max*100)+'%"></i></div></div>';}).join('')+'</div>'
++'<div class="card"><h3>Low Stock Alerts</h3>'+(low.length?table(['Item','Stock','Reorder Level'],low.map(i=>'<tr><td>'+esc(itemName(i.id))+'</td><td class="low">'+fmt(stock(i.id))+' '+esc(i.unit)+'</td><td>'+fmt(i.reorder)+'</td></tr>')):'<p>No low stock items.</p>')+'</div>';}
+
+function vItems(){$('view').innerHTML='<h2>Item Master</h2><div class="card"><h3>Add Item</h3><div class="grid">'
++'<div><label>Item Name *</label><input id="iName"></div><div><label>Category</label><input id="iCat"></div>'
++'<div><label>Unit</label><select id="iUnit"><option>Pcs</option><option>Kg</option><option>Meter</option><option>Box</option><option>Liter</option><option>Pack</option><option>Carton</option><option>Roll</option></select></div>'
++'<div><label>Barcode</label><input id="iBar"></div><div><label>Reorder Level</label><input id="iRe" type="number" value="0"></div>'
++'<div><label>Location / Rack</label><input id="iLoc"></div><div><label>Rate (Rs)</label><input id="iRate" type="number" value="0"></div>'
++'<div><label>Opening Stock</label><input id="iOpen" type="number" value="0"></div></div>'
++'<button class="btn" onclick="addItem()">Save Item</button></div>'
++'<div class="card"><label>Search</label><input id="q" oninput="vItemsList()" placeholder="Search code, name, barcode..."><div id="list"></div></div>';vItemsList();}
+function vItemsList(){let q=($('q')?$('q').value:'').toLowerCase();
+let rows=S.items.filter(i=>(i.code+i.name+(i.barcode||'')).toLowerCase().includes(q)).map(i=>'<tr><td>'+esc(i.code)+'</td><td>'+esc(i.name)+'</td><td>'+esc(i.category||'')+'</td><td>'+esc(i.unit)+'</td><td>'+esc(i.barcode||'')+'</td><td>'+esc(i.location||'')+'</td><td class="'+(stock(i.id)<=(i.reorder||0)?'low':'')+'">'+fmt(stock(i.id))+'</td><td>Rs '+fmt(i.rate||0)+'</td><td>'+(canDelete()?'<button class="danger" onclick="delItem(\''+i.id+'\')">Delete</button>':'')+'</td></tr>');
+$('list').innerHTML=table(['Code','Item','Category','Unit','Barcode','Location','Stock','Rate',''],rows);}
+async function addItem(){if(!guard(1))return;let name=$('iName').value.trim();if(!name)return showMsg('Item name is required.',1);
+if(S.items.some(i=>i.name.toLowerCase()===name.toLowerCase()))return showMsg('Duplicate item name already exists.',1);
+let it={id:uid(),code:'ITM-'+String(S.seq.item++).padStart(4,'0'),name:name,category:$('iCat').value,unit:$('iUnit').value,barcode:$('iBar').value,reorder:num($('iRe').value),location:$('iLoc').value,rate:num($('iRate').value),opening:num($('iOpen').value)};
+S.items.push(it);if(it.opening)S.ledger.push({id:uid(),date:today(),itemId:it.id,type:'Opening',doc:'OPENING',inQty:it.opening,outQty:0,rate:it.rate,party:'',dept:'',by:user?user.email:'Demo'});
+audit('Item created',it.code+' '+it.name);await save();showMsg('Item saved: '+it.code);vItems();}
+async function delItem(id){if(!canDelete())return showMsg('Only Admin can delete.',1);if(stock(id)!==0)return showMsg('Cannot delete: stock is not zero.',1);
+let i=S.items.find(x=>x.id===id);S.items=S.items.filter(x=>x.id!==id);audit('Item deleted',i?i.code:'');await save();vItems();}
+
+function vParties(){$('view').innerHTML='<h2>Suppliers / Parties</h2><div class="card"><h3>Add Party</h3><div class="grid">'
++'<div><label>Party Name *</label><input id="pName"></div><div><label>Type</label><select id="pType"><option>Supplier</option><option>Customer</option><option>Both</option></select></div>'
++'<div><label>Contact Person</label><input id="pPerson"></div><div><label>Phone / WhatsApp</label><input id="pPhone"></div>'
++'<div><label>City</label><input id="pCity"></div><div><label>Address</label><input id="pAddr"></div></div>'
++'<button class="btn" onclick="addParty()">Save Party</button></div><div class="card">'
++table(['Code','Party','Type','Phone','City'],S.parties.map(p=>'<tr><td>'+esc(p.code)+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.type)+'</td><td>'+esc(p.phone||'')+'</td><td>'+esc(p.city||'')+'</td></tr>'))+'</div>';}
+async function addParty(){if(!guard(1))return;let n=$('pName').value.trim();if(!n)return showMsg('Party name is required.',1);
+let p={id:uid(),code:'PTY-'+String(S.seq.party++).padStart(4,'0'),name:n,type:$('pType').value,person:$('pPerson').value,phone:$('pPhone').value,city:$('pCity').value,address:$('pAddr').value};
+S.parties.push(p);audit('Party created',p.code+' '+p.name);await save();showMsg('Party saved.');vParties();}
+
+function vDepts(){$('view').innerHTML='<h2>Departments</h2><div class="card"><h3>Add Department</h3><div class="grid">'
++'<div><label>Department Name *</label><input id="dName"></div><div><label>Head / Incharge</label><input id="dHead"></div><div><label>Location</label><input id="dLoc"></div></div>'
++'<button class="btn" onclick="addDept()">Save Department</button></div><div class="card">'
++table(['Code','Department','Head','Location'],S.departments.map(d=>'<tr><td>'+esc(d.code)+'</td><td>'+esc(d.name)+'</td><td>'+esc(d.head||'')+'</td><td>'+esc(d.location||'')+'</td></tr>'))+'</div>';}
+async function addDept(){if(!guard(1))return;let n=$('dName').value.trim();if(!n)return showMsg('Department name is required.',1);
+let d={id:uid(),code:'DEP-'+String(S.seq.dept++).padStart(4,'0'),name:n,head:$('dHead').value,location:$('dLoc').value};
+S.departments.push(d);audit('Department created',d.code+' '+d.name);await save();showMsg('Department saved.');vDepts();}
+
+function lineRow(kind){return '<tr><td><select class="lItem">'+opts(S.items,'',i=>i.code+' — '+i.name+' (Stock '+fmt(stock(i.id))+')')+'</select></td>'
++(kind==='grn'?'<td><input class="lChallan" type="number" value="0"></td><td><input class="lRecv" type="number" value="0"></td><td><input class="lAcc" type="number" value="0"></td><td><input class="lRej" type="number" value="0"></td>'
+:'<td><input class="lDemand" type="number" value="0"></td><td><input class="lQty" type="number" value="0"></td>')
++'<td><input class="lRate" type="number" value="0"></td><td><button class="danger" onclick="this.closest(\'tr\').remove()">X</button></td></tr>';}
+function vGrn(){$('view').innerHTML='<h2>GRN — Goods Receipt Note</h2><div class="card"><h3>New GRN</h3><div class="grid">'
++'<div><label>Date</label><input id="gDate" type="date" value="'+today()+'"></div>'
++'<div><label>Supplier</label><select id="gParty">'+opts(S.parties,'',p=>p.name)+'</select></div>'
++'<div><label>Delivery Challan No</label><input id="gChallan"></div><div><label>PO No (optional)</label><input id="gPo"></div>'
++'<div><label>Vehicle No</label><input id="gVeh"></div><div><label>Received By</label><input id="gBy"></div></div>'
++'<table><tr><th>Item</th><th>Challan Qty</th><th>Received</th><th>Accepted</th><th>Rejected</th><th>Rate</th><th></th></tr><tbody id="gLines">'+lineRow('grn')+'</tbody></table>'
++'<button class="btn2" onclick="document.getElementById(\'gLines\').insertAdjacentHTML(\'beforeend\',lineRow(\'grn\'))">+ Add Line</button>'
++'<button class="btn" onclick="saveGrn()">Save GRN (Stock +)</button></div>'
++'<div class="card"><h3>GRN Register</h3>'+table(['GRN No','Date','Supplier','Challan','Items','Accepted Qty','Amount'],
+S.grns.slice().reverse().map(g=>'<tr><td>'+esc(g.no)+'</td><td>'+g.date+'</td><td>'+esc(g.partyName)+'</td><td>'+esc(g.challan||'')+'</td><td>'+g.lines.length+'</td><td>'+fmt(g.lines.reduce((a,l)=>a+l.accepted,0))+'</td><td>Rs '+fmt(g.total)+'</td></tr>'))+'</div>';}
+async function saveGrn(){if(!guard(1))return;if(!S.parties.length||!S.items.length)return showMsg('Add a party and an item first.',1);
+let lines=[];document.querySelectorAll('#gLines tr').forEach(tr=>{let l={itemId:tr.querySelector('.lItem').value,challan:num(tr.querySelector('.lChallan').value),received:num(tr.querySelector('.lRecv').value),accepted:num(tr.querySelector('.lAcc').value),rejected:num(tr.querySelector('.lRej').value),rate:num(tr.querySelector('.lRate').value)};if(l.accepted>0||l.received>0)lines.push(l);});
+if(!lines.length)return showMsg('Enter accepted quantity in at least one line.',1);
+let party=S.parties.find(p=>p.id===$('gParty').value);
+let g={id:uid(),no:'GRN-'+String(S.seq.grn++).padStart(4,'0'),date:$('gDate').value||today(),partyId:party.id,partyName:party.name,challan:$('gChallan').value,po:$('gPo').value,vehicle:$('gVeh').value,receivedBy:$('gBy').value,lines:lines,total:num(lines.reduce((a,l)=>a+l.accepted*l.rate,0))};
+S.grns.push(g);lines.forEach(l=>S.ledger.push({id:uid(),date:g.date,itemId:l.itemId,type:'GRN',doc:g.no,inQty:l.accepted,outQty:0,rate:l.rate,party:g.partyName,dept:'',by:user?user.email:'Demo'}));
+audit('GRN created',g.no);await save();showMsg('GRN saved: '+g.no+' — stock updated.');vGrn();}
+
+function vIssue(){$('view').innerHTML='<h2>Issuance — Stock Issue</h2><div class="card"><h3>New Issuance</h3><div class="grid">'
++'<div><label>Date</label><input id="sDate" type="date" value="'+today()+'"></div>'
++'<div><label>Department</label><select id="sDept">'+opts(S.departments,'',d=>d.name)+'</select></div>'
++'<div><label>Issued To (Person)</label><input id="sTo"></div><div><label>Remarks</label><input id="sRem"></div></div>'
++'<table><tr><th>Item</th><th>Demanded Qty</th><th>Issued Qty</th><th>Rate</th><th></th></tr><tbody id="sLines">'+lineRow('issue')+'</tbody></table>'
++'<button class="btn2" onclick="document.getElementById(\'sLines\').insertAdjacentHTML(\'beforeend\',lineRow(\'issue\'))">+ Add Line</button>'
++'<button class="btn" onclick="saveIssue()">Save Issuance (Stock -)</button></div>'
++'<div class="card"><h3>Issuance Register</h3>'+table(['Issue No','Date','Department','Issued To','Items','Issued Qty','Amount'],
+S.issues.slice().reverse().map(g=>'<tr><td>'+esc(g.no)+'</td><td>'+g.date+'</td><td>'+esc(g.deptName)+'</td><td>'+esc(g.issuedTo||'')+'</td><td>'+g.lines.length+'</td><td>'+fmt(g.lines.reduce((a,l)=>a+l.qty,0))+'</td><td>Rs '+fmt(g.total)+'</td></tr>'))+'</div>';}
+async function saveIssue(){if(!guard(1))return;if(!S.departments.length||!S.items.length)return showMsg('Add a department and an item first.',1);
+let lines=[];document.querySelectorAll('#sLines tr').forEach(tr=>{let l={itemId:tr.querySelector('.lItem').value,demand:num(tr.querySelector('.lDemand').value),qty:num(tr.querySelector('.lQty').value),rate:num(tr.querySelector('.lRate').value)};if(l.qty>0)lines.push(l);});
+if(!lines.length)return showMsg('Enter issued quantity in at least one line.',1);
+for(let l of lines){if(l.qty>stock(l.itemId))return showMsg('Negative stock blocked: '+itemName(l.itemId)+' available '+fmt(stock(l.itemId))+', you entered '+fmt(l.qty)+'.',1);}
+let dept=S.departments.find(d=>d.id===$('sDept').value);
+let g={id:uid(),no:'ISS-'+String(S.seq.issue++).padStart(4,'0'),date:$('sDate').value||today(),deptId:dept.id,deptName:dept.name,issuedTo:$('sTo').value,remarks:$('sRem').value,lines:lines,total:num(lines.reduce((a,l)=>a+l.qty*l.rate,0))};
+S.issues.push(g);lines.forEach(l=>S.ledger.push({id:uid(),date:g.date,itemId:l.itemId,type:'Issuance',doc:g.no,inQty:0,outQty:l.qty,rate:l.rate,party:'',dept:g.deptName,by:user?user.email:'Demo'}));
+audit('Issuance created',g.no);await save();showMsg('Issuance saved: '+g.no+' — stock updated.');vIssue();}
+
+function vStock(){$('view').innerHTML='<h2>Current Stock</h2><div class="card">'
++table(['Code','Item','Category','Location','Stock','Unit','Rate','Value'],
+S.items.map(i=>'<tr><td>'+esc(i.code)+'</td><td>'+esc(i.name)+'</td><td>'+esc(i.category||'')+'</td><td>'+esc(i.location||'')+'</td><td class="'+(stock(i.id)<=(i.reorder||0)?'low':'')+'"><b>'+fmt(stock(i.id))+'</b></td><td>'+esc(i.unit)+'</td><td>Rs '+fmt(i.rate||0)+'</td><td>Rs '+fmt(stock(i.id)*(i.rate||0))+'</td></tr>'))
++'<p><b>Total Stock Value: Rs '+fmt(S.items.reduce((a,i)=>a+stock(i.id)*(i.rate||0),0))+'</b></p></div>';}
+
+function ledgerRows(itemId,from,to){let bal=0;return S.ledger.filter(l=>!itemId||l.itemId===itemId).slice().sort((a,b)=>a.date<b.date?-1:1)
+.map(l=>{bal=num(bal+(l.inQty||0)-(l.outQty||0));return{l:l,bal:bal};})
+.filter(x=>(!from||x.l.date>=from)&&(!to||x.l.date<=to));}
+function vLedger(){$('view').innerHTML='<h2>Stock Ledger</h2><div class="card"><div class="grid">'
++'<div><label>Item</label><select id="ledItem" onchange="vLedgerList()"><option value="">All Items</option>'+opts(S.items,'',i=>i.code+' — '+i.name)+'</select></div></div><div id="ledList"></div></div>';vLedgerList();}
+function vLedgerList(){let id=$('ledItem').value;
+$('ledList').innerHTML=table(['Date','Document','Type','Item','In','Out','Running Balance','Party / Department'],
+ledgerRows(id).map(x=>'<tr><td>'+x.l.date+'</td><td>'+esc(x.l.doc)+'</td><td>'+esc(x.l.type)+'</td><td>'+esc(itemName(x.l.itemId))+'</td><td>'+(x.l.inQty?fmt(x.l.inQty):'')+'</td><td>'+(x.l.outQty?fmt(x.l.outQty):'')+'</td><td><b>'+fmt(x.bal)+'</b></td><td>'+esc(x.l.party||x.l.dept||'')+'</td></tr>'));}
+let lastReport={title:'',head:[],rows:[]};
+function vReports(){$('view').innerHTML='<h2>Reports</h2><div class="card"><div class="grid">'
++'<div><label>Report</label><select id="rType"><option value="grn">GRN Register</option><option value="grnDetail">GRN Detailed</option><option value="issue">Issuance Register</option><option value="issueDetail">Issuance Detailed</option><option value="stock">Current Stock</option><option value="ledger">Stock Ledger</option><option value="movement">Stock Movement</option><option value="low">Low Stock / Reorder</option><option value="party">Party-wise GRN</option><option value="dept">Department Consumption</option></select></div>'
++'<div><label>From Date</label><input id="rFrom" type="date"></div><div><label>To Date</label><input id="rTo" type="date"></div>'
++'<div><label>Item</label><select id="rItem"><option value="">All Items</option>'+opts(S.items,'',i=>i.code+' — '+i.name)+'</select></div>'
++'<div><label>Party</label><select id="rParty"><option value="">All Parties</option>'+opts(S.parties,'',p=>p.name)+'</select></div>'
++'<div><label>Department</label><select id="rDept"><option value="">All Departments</option>'+opts(S.departments,'',d=>d.name)+'</select></div></div>'
++'<button class="btn" onclick="runReport()">Generate Report</button>'
++'<button class="btn2" onclick="exportExcel()">Export Excel</button>'
++'<button class="btn2" onclick="printReport()">Print / PDF</button>'
++'<div id="rOut"></div></div>';}
+function inRange(d,f,t){return(!f||d>=f)&&(!t||d<=t);}
+function runReport(){let type=$('rType').value,f=$('rFrom').value,t=$('rTo').value,item=$('rItem').value,party=$('rParty').value,dept=$('rDept').value;
+let head=[],rows=[],title='';
+if(type==='grn'||type==='party'){title=type==='party'?'Party-wise GRN Report':'GRN Register';head=['GRN No','Date','Supplier','Challan','Accepted Qty','Rejected Qty','Amount'];
+S.grns.filter(g=>inRange(g.date,f,t)&&(!party||g.partyId===party)).forEach(g=>rows.push([g.no,g.date,g.partyName,g.challan||'',fmt(g.lines.reduce((a,l)=>a+l.accepted,0)),fmt(g.lines.reduce((a,l)=>a+l.rejected,0)),fmt(g.total)]));}
+else if(type==='grnDetail'){title='GRN Detailed Report';head=['GRN No','Date','Supplier','Item','Challan','Received','Accepted','Rejected','Rate','Amount'];
+S.grns.filter(g=>inRange(g.date,f,t)&&(!party||g.partyId===party)).forEach(g=>g.lines.filter(l=>!item||l.itemId===item).forEach(l=>rows.push([g.no,g.date,g.partyName,itemName(l.itemId),fmt(l.challan),fmt(l.received),fmt(l.accepted),fmt(l.rejected),fmt(l.rate),fmt(l.accepted*l.rate)])));}
+else if(type==='issue'||type==='dept'){title=type==='dept'?'Department Consumption Report':'Issuance Register';head=['Issue No','Date','Department','Issued To','Issued Qty','Amount'];
+S.issues.filter(g=>inRange(g.date,f,t)&&(!dept||g.deptId===dept)).forEach(g=>rows.push([g.no,g.date,g.deptName,g.issuedTo||'',fmt(g.lines.reduce((a,l)=>a+l.qty,0)),fmt(g.total)]));}
+else if(type==='issueDetail'){title='Issuance Detailed Report';head=['Issue No','Date','Department','Item','Demanded','Issued','Rate','Amount'];
+S.issues.filter(g=>inRange(g.date,f,t)&&(!dept||g.deptId===dept)).forEach(g=>g.lines.filter(l=>!item||l.itemId===item).forEach(l=>rows.push([g.no,g.date,g.deptName,itemName(l.itemId),fmt(l.demand),fmt(l.qty),fmt(l.rate),fmt(l.qty*l.rate)])));}
+else if(type==='stock'){title='Current Stock Report';head=['Code','Item','Location','Stock','Unit','Rate','Value'];
+S.items.filter(i=>!item||i.id===item).forEach(i=>rows.push([i.code,i.name,i.location||'',fmt(stock(i.id)),i.unit,fmt(i.rate||0),fmt(stock(i.id)*(i.rate||0))]));}
+else if(type==='ledger'){title='Stock Ledger Report';head=['Date','Document','Type','Item','In','Out','Balance'];
+ledgerRows(item,f,t).forEach(x=>rows.push([x.l.date,x.l.doc,x.l.type,itemName(x.l.itemId),x.l.inQty?fmt(x.l.inQty):'',x.l.outQty?fmt(x.l.outQty):'',fmt(x.bal)]));}
+else if(type==='movement'){title='Stock Movement Report';head=['Item','Opening','In','Out','Closing'];
+S.items.filter(i=>!item||i.id===item).forEach(i=>{let before=S.ledger.filter(l=>l.itemId===i.id&&f&&l.date<f).reduce((a,l)=>a+(l.inQty||0)-(l.outQty||0),0);
+let inn=S.ledger.filter(l=>l.itemId===i.id&&inRange(l.date,f,t)).reduce((a,l)=>a+(l.inQty||0),0);
+let out=S.ledger.filter(l=>l.itemId===i.id&&inRange(l.date,f,t)).reduce((a,l)=>a+(l.outQty||0),0);
+rows.push([itemName(i.id),fmt(before),fmt(inn),fmt(out),fmt(before+inn-out)]);});}
+else if(type==='low'){title='Low Stock / Reorder Report';head=['Code','Item','Stock','Reorder Level','Suggested Order'];
+S.items.filter(i=>stock(i.id)<=(i.reorder||0)).forEach(i=>rows.push([i.code,i.name,fmt(stock(i.id)),fmt(i.reorder||0),fmt(Math.max(0,(i.reorder||0)*2-stock(i.id)))]));}
+lastReport={title:title,head:head,rows:rows};
+$('rOut').innerHTML='<h3>'+esc(S.company.name)+' — '+esc(title)+'</h3><p class="lbl">Generated '+new Date().toLocaleString()+(f||t?' • '+(f||'start')+' to '+(t||'today'):'')+'</p>'
++table(head,rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>'));}
+function exportExcel(){if(!lastReport.rows.length)return showMsg('Generate a report first.',1);
+let csv=[lastReport.head].concat(lastReport.rows).map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'application/vnd.ms-excel'}));
+a.download=lastReport.title.replace(/\s+/g,'-')+'.xls';a.click();}
+function printReport(){if(!lastReport.rows.length)return showMsg('Generate a report first.',1);
+let w=window.open('','_blank');w.document.write('<html><head><title>'+esc(lastReport.title)+'</title><style>body{font-family:Arial}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:6px;text-align:left}</style></head><body><h2>'+esc(S.company.name)+'</h2><h3>'+esc(lastReport.title)+'</h3><p>Generated '+new Date().toLocaleString()+'</p><table><tr>'+lastReport.head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr>'+lastReport.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</table></body></html>');
+w.document.close();w.print();}
+
+function vTeam(){$('view').innerHTML='<h2>Team & Roles</h2><div class="card"><p>Your role: <b>'+esc(S.role)+'</b></p>'
++'<label>Switch role (testing)</label><select id="roleSel" onchange="setRole(this.value)">'+['Admin','Store Keeper','Viewer'].map(r=>'<option'+(S.role===r?' selected':'')+'>'+r+'</option>').join('')+'</select>'
++'<p class="lbl">Admin: everything. Store Keeper: entries + reports, no delete. Viewer: dashboard + reports only.</p></div>'
++'<div class="card"><h3>Invite Team Member</h3><div class="grid"><div><label>Email</label><input id="mEmail" type="email"></div>'
++'<div><label>Role</label><select id="mRole"><option>Store Keeper</option><option>Viewer</option><option>Admin</option></select></div></div>'
++'<button class="btn" onclick="addMember()">Add Member</button>'
++table(['Email','Role','Status'],S.members.map(m=>'<tr><td>'+esc(m.email)+'</td><td>'+esc(m.role)+'</td><td>'+esc(m.status)+'</td></tr>'))+'</div>';}
+async function setRole(r){S.role=r;audit('Role switched (testing)',r);await save();enter();}
+async function addMember(){if(S.role!=='Admin')return showMsg('Only Admin can add members.',1);
+let e=$('mEmail').value.trim();if(!e)return showMsg('Enter member email.',1);
+S.members.push({email:e,role:$('mRole').value,status:'Invited'});audit('Member invited',e);await save();showMsg('Member added. They will join with this email after launch setup.');vTeam();}
+
+function vAudit(){$('view').innerHTML='<h2>Activity Log (Audit Trail)</h2><div class="card">'
++table(['Date / Time','User','Role','Action','Document'],S.audit.map(a=>'<tr><td>'+esc(new Date(a.at).toLocaleString())+'</td><td>'+esc(a.by)+'</td><td>'+esc(a.role)+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.doc)+'</td></tr>'))+'</div>';}
+
+function vSettings(){$('view').innerHTML='<h2>Settings</h2><div class="card"><h3>Company Profile</h3><div class="grid">'
++'<div><label>Company Name</label><input id="cName" value="'+esc(S.company.name)+'"></div>'
++'<div><label>Phone</label><input id="cPhone" value="'+esc(S.company.phone||'')+'"></div>'
++'<div><label>City</label><input id="cCity" value="'+esc(S.company.city||'')+'"></div>'
++'<div><label>Address</label><input id="cAddr" value="'+esc(S.company.address||'')+'"></div></div>'
++'<button class="btn" onclick="saveCompany()">Save Company</button>'
++'<button class="btn2" onclick="backup()">Download Backup (JSON)</button>'
++(demo?'<button class="danger" onclick="resetDemo()">Reset Demo Data</button>':'')
++'</div><div class="card"><h3>Document Numbering</h3><p>Next Item: ITM-'+String(S.seq.item).padStart(4,'0')+' • Next GRN: GRN-'+String(S.seq.grn).padStart(4,'0')+' • Next Issuance: ISS-'+String(S.seq.issue).padStart(4,'0')+'</p></div>';}
+async function saveCompany(){if(S.role!=='Admin')return showMsg('Only Admin can change settings.',1);
+S.company={name:$('cName').value||'My Company',phone:$('cPhone').value,city:$('cCity').value,address:$('cAddr').value};
+audit('Company profile updated',S.company.name);await save();showMsg('Company saved.');enter();}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download='warehouse-erp-backup.json';a.click();}
+function resetDemo(){localStorage.removeItem('aah-erp-demo');S=seed();save();enter();}
+
+/* Auth */
+try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
+auth.onAuthStateChanged(async u=>{if(u&&!demo){user=u;await loadState();enter();}});
+}catch(e){$('authMsg').innerHTML='<div class="msg err">Login system could not start. Demo mode still works.</div>';}
+function googleLogin(){if(!auth)return;auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>showAuth(e.message));}
+function emailLogin(create){if(!auth)return;let e=$('email').value.trim(),p=$('pass').value;
+let fn=create?auth.createUserWithEmailAndPassword(e,p):auth.signInWithEmailAndPassword(e,p);
+fn.catch(err=>showAuth(err.message));}
+function forgot(){let e=$('email').value.trim();if(!e)return showAuth('Enter your email first.');
+auth.sendPasswordResetEmail(e).then(()=>showAuth('Password reset email sent.',1)).catch(err=>showAuth(err.message));}
+function showAuth(t,ok){$('authMsg').innerHTML='<div class="msg '+(ok?'ok':'err')+'">'+esc(t)+'</div>';}
+async function demoLogin(){demo=true;user=null;await loadState();enter();}
+function logout(){if(demo){demo=false;location.reload();}else if(auth)auth.signOut().then(()=>location.reload());}
+
+</script>
+</body></html>
